@@ -124,6 +124,48 @@
   }
 }
 
+/* ── Portfolio surface: sober dark studio palette ───────────────────── */
+.portfolio {
+  --background: 240 6% 5%;
+  --foreground: 40 20% 94%;
+  --card: 240 6% 8%;
+  --card-foreground: 40 20% 94%;
+  --popover: 240 6% 8%;
+  --popover-foreground: 40 20% 94%;
+  --primary: 34 38% 70%;
+  --primary-foreground: 240 8% 6%;
+  --secondary: 240 5% 12%;
+  --secondary-foreground: 40 20% 94%;
+  --muted: 240 5% 12%;
+  --muted-foreground: 40 8% 62%;
+  --accent: 240 5% 14%;
+  --accent-foreground: 40 20% 94%;
+  --border: 240 5% 18%;
+  --input: 240 5% 16%;
+  --ring: 34 38% 70%;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+@layer utilities {
+  .glass-panel {
+    background: linear-gradient(
+      160deg,
+      hsl(0 0% 100% / 0.06),
+      hsl(0 0% 100% / 0.02)
+    );
+    border: 1px solid hsl(0 0% 100% / 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .hairline {
+    border-color: hsl(0 0% 100% / 0.08);
+  }
+  .text-balance-tight {
+    text-wrap: balance;
+  }
+}
+
 /* react-phone-number-input themed to match design system */
 .phone-input-wrapper.PhoneInput {
   display: flex;

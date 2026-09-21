@@ -13,6 +13,7 @@ import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 
 import Landing from "./pages/Landing";
+import Portfolio from "./pages/Portfolio";
 import Auth from "./pages/Auth";
 import ResetPassword from "./pages/ResetPassword";
 import Register from "./pages/Register";
@@ -56,7 +57,8 @@ const App = () => (
             <SmoothScroll />
             <Routes>
               {/* Public */}
-              <Route path="/" element={<Landing />} />
+              <Route path="/" element={<Portfolio />} />
+              <Route path="/platform" element={<Landing />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/register/:slug" element={<Register />} />
