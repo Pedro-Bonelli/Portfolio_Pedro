@@ -57,7 +57,8 @@ const App = () => (
             <SmoothScroll />
             <Routes>
               {/* Public */}
-              <Route path="/" element={<Landing />} />
+              <Route path="/" element={<Portfolio />} />
+              <Route path="/platform" element={<Landing />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/register/:slug" element={<Register />} />
