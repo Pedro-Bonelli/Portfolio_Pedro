@@ -140,7 +140,7 @@
   --muted-foreground: 40 8% 62%;
   --accent: 240 5% 14%;
   --accent-foreground: 40 20% 94%;
-  --border: 40 10% 100% / 0.08;
+  --border: 240 5% 18%;
   --input: 240 5% 16%;
   --ring: 34 38% 70%;
   background-color: hsl(var(--background));
