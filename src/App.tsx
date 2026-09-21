@@ -13,6 +13,7 @@ import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 
 import Landing from "./pages/Landing";
+import Portfolio from "./pages/Portfolio";
 import Auth from "./pages/Auth";
 import ResetPassword from "./pages/ResetPassword";
 import Register from "./pages/Register";
