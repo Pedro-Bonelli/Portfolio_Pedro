@@ -124,45 +124,66 @@
   }
 }
 
-/* ── Portfolio surface: sober dark studio palette ───────────────────── */
+/* ── Portfolio surface: editorial near-black, grayscale, blue accent ── */
 .portfolio {
-  --background: 240 6% 5%;
-  --foreground: 40 20% 94%;
-  --card: 240 6% 8%;
-  --card-foreground: 40 20% 94%;
-  --popover: 240 6% 8%;
-  --popover-foreground: 40 20% 94%;
-  --primary: 34 38% 70%;
-  --primary-foreground: 240 8% 6%;
-  --secondary: 240 5% 12%;
-  --secondary-foreground: 40 20% 94%;
-  --muted: 240 5% 12%;
-  --muted-foreground: 40 8% 62%;
-  --accent: 240 5% 14%;
-  --accent-foreground: 40 20% 94%;
-  --border: 240 5% 18%;
-  --input: 240 5% 16%;
-  --ring: 34 38% 70%;
+  --background: 0 0% 4%;
+  --foreground: 0 0% 98%;
+  --card: 0 0% 6%;
+  --card-foreground: 0 0% 98%;
+  --popover: 0 0% 6%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 218 72% 52%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 10%;
+  --secondary-foreground: 0 0% 96%;
+  --muted: 0 0% 10%;
+  --muted-foreground: 0 0% 58%;
+  --accent: 0 0% 12%;
+  --accent-foreground: 0 0% 96%;
+  --border: 0 0% 15%;
+  --input: 0 0% 15%;
+  --ring: 218 72% 52%;
+  --radius: 0.25rem;
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
+  font-family: 'Archivo', system-ui, sans-serif;
+}
+
+.portfolio h1,
+.portfolio h2,
+.portfolio h3,
+.portfolio h4 {
+  font-family: 'Archivo', system-ui, sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.portfolio :focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
 }
 
 @layer utilities {
-  .glass-panel {
-    background: linear-gradient(
-      160deg,
-      hsl(0 0% 100% / 0.06),
-      hsl(0 0% 100% / 0.02)
-    );
-    border: 1px solid hsl(0 0% 100% / 0.08);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+  .font-mono-ui {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+  .tech-grid {
+    background-image:
+      linear-gradient(to right, hsl(0 0% 100% / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(0 0% 100% / 0.045) 1px, transparent 1px);
+    background-size: 88px 88px;
+  }
+  .tech-grid-fade {
+    -webkit-mask-image: radial-gradient(75% 60% at 50% 25%, #000 25%, transparent 100%);
+    mask-image: radial-gradient(75% 60% at 50% 25%, #000 25%, transparent 100%);
   }
   .hairline {
-    border-color: hsl(0 0% 100% / 0.08);
+    border-color: hsl(0 0% 100% / 0.1);
   }
   .text-balance-tight {
     text-wrap: balance;
+  }
+  .rule-top {
+    border-top: 1px solid hsl(0 0% 100% / 0.1);
   }
 }
 
