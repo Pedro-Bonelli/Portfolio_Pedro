@@ -7,6 +7,7 @@ import workIdentity from "@/assets/work-identity.jpg";
 import workPackaging from "@/assets/work-packaging.jpg";
 import workTypography from "@/assets/work-typography.jpg";
 import workSystem from "@/assets/work-system.jpg";
+import fotoHero from "@/assets/foto_hero.png";
 
 const EMAIL = "contato@pedrobonelli.design";
 const LINKEDIN = "https://www.linkedin.com/";
@@ -94,6 +95,29 @@ const tools = [
   "Python",
   "C",
   "Git",
+];
+
+const milestones = [
+  {
+    year: "2024",
+    title: "Técnico em Multimídia",
+    description: "SENAI",
+  },
+  {
+    year: "2024",
+    title: "CodeArt",
+    description: "Agência de design e desenvolvimento digital.",
+  },
+  {
+    year: "2025",
+    title: "SP Skills",
+    description: "Design gráfico.",
+  },
+  {
+    year: "2026",
+    title: "Computação",
+    description: "UNIFESP",
+  },
 ];
 
 const nav = [
@@ -185,6 +209,7 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
 }
 
 export default function Portfolio() {
+  const reduce = useReducedMotion();
   const [active, setActive] = useState<Category>("todos");
   const visible = useMemo(
     () => (active === "todos" ? projects : projects.filter((p) => p.category === active)),
@@ -232,87 +257,155 @@ export default function Portfolio() {
 
       <main>
         {/* Hero */}
-        <section className="relative overflow-hidden px-6 pt-36 pb-20 md:pt-52 md:pb-28">
+        <section className="relative overflow-hidden px-6 pt-32 sm:pt-40 md:pt-48 pb-0">
           <div aria-hidden className="tech-grid tech-grid-fade pointer-events-none absolute inset-0" />
           <div className="relative mx-auto max-w-[1240px]">
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6 }}
-              className="font-mono-ui text-[11px] uppercase tracking-[0.22em] text-muted-foreground"
-            >
-              Ciência e Tecnologia · UNIFESP
-            </motion.p>
+            <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-8">
+              {/* Editorial / Typographic Column */}
+              <div className="pb-12 sm:pb-16 md:pb-20 lg:col-span-7 lg:pb-24">
+                <motion.p
+                  initial={reduce ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.6 }}
+                  className="font-mono-ui text-[11px] uppercase tracking-[0.22em] text-muted-foreground"
+                >
+                  Ciência e Tecnologia · UNIFESP
+                </motion.p>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-8 max-w-5xl text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl md:text-[5.2rem]"
-            >
-              Designer e desenvolvedor
-              <br className="hidden sm:block" /> em formação.
-            </motion.h1>
+                <motion.h1
+                  initial={reduce ? false : { opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  className="mt-6 text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-5xl md:text-6xl lg:text-[4.75rem]"
+                >
+                  <span className="font-normal text-muted-foreground">Olá, sou</span>{" "}
+                  <span className="text-foreground">Pedro Bonelli.</span>
+                </motion.h1>
 
-            <div className="mt-10 grid gap-10 border-t border-white/10 pt-8 md:grid-cols-[1fr_auto] md:items-end">
-              <motion.p
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.15 }}
-                className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
-              >
-                Criando produtos digitais e experiências web, entre repertório visual e formação
-                em computação.
-              </motion.p>
+                <motion.h2
+                  initial={reduce ? false : { opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+                  className="mt-4 text-xl font-medium tracking-[-0.025em] text-foreground/90 sm:text-2xl md:text-[1.65rem] leading-snug"
+                >
+                  Designer e desenvolvedor em formação.
+                </motion.h2>
 
+                <motion.div
+                  initial={reduce ? false : { opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                  className="mt-8 border-t border-white/10 pt-6 sm:mt-10 sm:pt-8"
+                >
+                  <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                    Criando produtos digitais, experiências web e soluções visuais na interseção entre design e tecnologia.
+                  </p>
+
+                  <div className="mt-8 flex flex-wrap items-center gap-3">
+                    <Button
+                      onClick={() => scrollTo("projetos")}
+                      className="h-11 rounded-none px-6 text-sm font-medium"
+                    >
+                      Ver projetos
+                      <ArrowDown className="ml-2 h-4 w-4" />
+                    </Button>
+                    <Button
+                      asChild
+                      variant="outline"
+                      className="h-11 rounded-none border-white/20 bg-transparent px-6 text-sm font-medium hover:bg-secondary"
+                    >
+                      <a href={LINKEDIN} target="_blank" rel="noreferrer">
+                        LinkedIn
+                        <ArrowUpRight className="ml-2 h-4 w-4" />
+                      </a>
+                    </Button>
+                  </div>
+                </motion.div>
+              </div>
+
+              {/* Portrait Column */}
               <motion.div
-                initial={{ opacity: 0, y: 14 }}
+                initial={reduce ? false : { opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.22 }}
-                className="flex flex-wrap items-center gap-3"
+                transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                className="relative flex items-end justify-center self-end lg:col-span-5 lg:justify-end"
               >
-                <Button
-                  onClick={() => scrollTo("projetos")}
-                  className="h-11 rounded-none px-6 text-sm font-medium"
-                >
-                  Ver projetos
-                  <ArrowDown className="ml-2 h-4 w-4" />
-                </Button>
-                <Button
-                  asChild
-                  variant="outline"
-                  className="h-11 rounded-none border-white/20 bg-transparent px-6 text-sm font-medium hover:bg-secondary"
-                >
-                  <a href={LINKEDIN} target="_blank" rel="noreferrer">
-                    LinkedIn
-                    <ArrowUpRight className="ml-2 h-4 w-4" />
-                  </a>
-                </Button>
+                <div className="relative w-full max-w-[280px] sm:max-w-[340px] md:max-w-[380px] lg:max-w-[450px]">
+                  <img
+                    src={fotoHero}
+                    alt="Pedro Bonelli"
+                    className="block h-auto w-full object-contain pointer-events-none select-none"
+                    loading="eager"
+                  />
+                </div>
               </motion.div>
             </div>
           </div>
         </section>
 
-        {/* Posicionamento */}
-        <section className="rule-top px-6 py-20 md:py-28">
-          <div className="mx-auto grid max-w-[1240px] gap-10 md:grid-cols-[220px_1fr] md:gap-20">
-            <Reveal>
-              <SectionLabel index="01">Posicionamento</SectionLabel>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <p className="max-w-3xl text-2xl font-medium leading-[1.3] tracking-[-0.025em] sm:text-3xl md:text-[2.4rem]">
-                Comecei pelo design, com formação técnica em Multimídia. O interesse por tecnologia
-                me levou à computação — e hoje trabalho no encontro das duas áreas.
-              </p>
-              <div className="mt-10 grid gap-6 sm:grid-cols-4">
-                {["Design", "Tecnologia", "Computação", "Projetos reais"].map((step, i) => (
-                  <div key={step} className="border-t border-white/10 pt-3">
-                    <span className="font-mono-ui text-[11px] text-primary">0{i + 1}</span>
-                    <p className="mt-1 text-sm text-muted-foreground">{step}</p>
+        {/* Trajetória */}
+        <section className="relative border-t border-white/10 bg-[#07090e] px-6 py-24 md:py-32">
+          <div className="mx-auto max-w-[1240px]">
+            <div className="grid gap-10 md:grid-cols-[220px_1fr] md:gap-16 lg:gap-20">
+              <Reveal>
+                <SectionLabel index="01">Trajetória</SectionLabel>
+              </Reveal>
+
+              <div className="space-y-16 sm:space-y-20">
+                <Reveal delay={0.08}>
+                  <p className="max-w-3xl text-xl font-medium leading-[1.45] tracking-[-0.022em] text-foreground/95 sm:text-2xl md:text-[1.85rem] lg:text-[2rem]">
+                    Minha trajetória começou no curso técnico em Multimídia, onde desenvolvi habilidades em design, comunicação e criação visual. Hoje, com a graduação em Computação, amplio esse repertório para unir criatividade e tecnologia no desenvolvimento de soluções digitais que atendam a necessidades reais.
+                  </p>
+                </Reveal>
+
+                {/* Linha do tempo cronológica */}
+                <Reveal delay={0.16}>
+                  <div className="relative">
+                    {/* Linha conectora horizontal (desktop e tablet) */}
+                    <div
+                      aria-hidden
+                      className="hidden md:block absolute top-0 inset-x-0 h-px bg-white/10"
+                    />
+
+                    {/* Linha conectora vertical (mobile) */}
+                    <div
+                      aria-hidden
+                      className="md:hidden absolute left-[3px] top-2 bottom-2 w-px bg-white/10"
+                    />
+
+                    <div className="grid gap-8 md:grid-cols-4 md:gap-6 lg:gap-8">
+                      {milestones.map((m) => (
+                        <div
+                          key={m.title}
+                          className="relative pl-7 md:pl-0 md:pt-6"
+                        >
+                          {/* Marcador com acento azul sutil */}
+                          <span
+                            aria-hidden
+                            className="absolute left-0 top-1.5 h-2 w-2 bg-primary md:top-0 md:-translate-y-1/2"
+                          />
+
+                          {/* Ano (subordinado ao título) */}
+                          <span className="font-mono-ui text-[11px] uppercase tracking-[0.18em] text-muted-foreground/80">
+                            {m.year}
+                          </span>
+
+                          {/* Título do marco */}
+                          <h3 className="mt-1 text-base font-semibold tracking-[-0.015em] text-foreground sm:text-lg">
+                            {m.title}
+                          </h3>
+
+                          {/* Descrição de apoio */}
+                          <p className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                            {m.description}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                ))}
+                </Reveal>
               </div>
-            </Reveal>
+            </div>
           </div>
         </section>
 
