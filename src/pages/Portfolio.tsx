@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Download, Mail, Linkedin, Instagram } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 import workIdentity from "@/assets/work-identity.jpg";
 import workPackaging from "@/assets/work-packaging.jpg";
@@ -302,23 +301,22 @@ export default function Portfolio() {
                   </p>
 
                   <div className="mt-8 flex flex-wrap items-center gap-3">
-                    <Button
+                    <button
                       onClick={() => scrollTo("projetos")}
-                      className="h-11 rounded-none px-6 text-sm font-medium"
+                      className="inline-flex h-11 items-center justify-center rounded-none bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                       Ver projetos
                       <ArrowDown className="ml-2 h-4 w-4" />
-                    </Button>
-                    <Button
-                      asChild
-                      variant="outline"
-                      className="h-11 rounded-none border-white/20 bg-transparent px-6 text-sm font-medium hover:bg-secondary"
+                    </button>
+                    <a
+                      href={LINKEDIN}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex h-11 items-center justify-center rounded-none border border-white/20 bg-transparent px-6 text-sm font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
-                      <a href={LINKEDIN} target="_blank" rel="noreferrer">
-                        LinkedIn
-                        <ArrowUpRight className="ml-2 h-4 w-4" />
-                      </a>
-                    </Button>
+                      LinkedIn
+                      <ArrowUpRight className="ml-2 h-4 w-4" />
+                    </a>
                   </div>
                 </motion.div>
               </div>
@@ -593,16 +591,14 @@ export default function Portfolio() {
                 Formação, experiências e ferramentas em um documento.
               </p>
             </div>
-            <Button
-              asChild
-              variant="outline"
-              className="h-11 w-fit rounded-none border-white/20 bg-transparent px-6 text-sm hover:bg-secondary"
+            <a
+              href={CV_URL}
+              download
+              className="inline-flex h-11 w-fit items-center justify-center rounded-none border border-white/20 bg-transparent px-6 text-sm font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              <a href={CV_URL} download>
-                <Download className="mr-2 h-4 w-4" />
-                Baixar currículo
-              </a>
-            </Button>
+              <Download className="mr-2 h-4 w-4" />
+              Baixar currículo
+            </a>
           </div>
         </section>
 

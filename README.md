@@ -1,17 +1,22 @@
-# Pedro Bonelli — portfólio e plataforma de eventos
+# Pedro Bonelli — Portfólio
 
-Aplicação React/TypeScript com duas áreas na mesma base: o portfólio pessoal em `/` e uma plataforma de eventos em `/platform`, com autenticação, inscrições e painel em `/dashboard`. Usa Vite, Tailwind CSS e integração Supabase.
+Landing page pessoal de Pedro Bonelli — designer e desenvolvedor em formação, criando produtos digitais e experiências web.
 
-## Estrutura
+Projeto desenvolvido com foco em estética editorial, minimalismo, performance e responsividade na interseção entre design e tecnologia.
 
-- `src/pages/Portfolio.tsx`: portfólio pessoal.
-- `src/App.tsx`: rotas públicas e do painel.
-- `supabase/`: backend e migrações.
-- `package.json`: dependências e scripts.
+## Tecnologias
+
+- **Framework:** React 18
+- **Linguagem:** TypeScript
+- **Build tool:** Vite
+- **Estilização:** Tailwind CSS
+- **Animações:** Framer Motion
+- **Scroll suave:** Lenis
+- **Ícones:** Lucide React
 
 ## Como executar
 
-Requisitos: Node.js e npm.
+Requisitos: Node.js (v18+) e npm.
 
 ```bash
 git clone https://github.com/Pedro-Bonelli/Portfolio_Pedro.git
@@ -20,10 +25,18 @@ npm ci
 npm run dev
 ```
 
-Abra o endereço local indicado pelo Vite. Para conferir a compilação, execute `npm run build`.
+Abra o endereço local indicado pelo Vite (normalmente `http://localhost:8080/`).
 
-## Observações
+### Scripts disponíveis
 
-`src/pages/Portfolio.tsx` implementa o portfólio; `src/App.tsx` define as rotas. O projeto contém `.env` e `.env.development` versionados: revise esses arquivos e seus acessos antes de compartilhar ou publicar. Não copie valores de ambiente para o README. Recursos conectados dependem de configuração válida do Supabase.
+- `npm run dev`: Inicia o servidor local de desenvolvimento.
+- `npm run build`: Gera o build estático otimizado para produção na pasta `dist/`.
+- `npm run preview`: Pré-visualiza o build de produção localmente.
+- `npm run lint`: Executa a verificação estática do código com ESLint.
 
-Scripts adicionais: `npm run test` (Vitest), `npm run lint` (ESLint). A rota `/platform` e o painel são parte do código atual, embora a página inicial seja o portfólio.
+## Estrutura do projeto
+
+- `src/pages/Portfolio.tsx`: Página principal do portfólio (Hero, Trajetória, Projetos, Sobre, Contato).
+- `src/components/motion/SmoothScroll.tsx`: Configuração de scroll suave global via Lenis.
+- `src/assets/`: Fotografias e mockups originais de projetos.
+- `src/index.css`: Design system editorial com variáveis CSS personalizadas.

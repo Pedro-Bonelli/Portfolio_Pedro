@@ -1,14 +1,11 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
 import Lenis from "lenis";
 
 /**
- * Mounts Lenis smooth-scrolling globally (including dashboard).
+ * Mounts Lenis smooth-scrolling globally.
  * Disabled when the user prefers reduced motion.
  */
 export function SmoothScroll() {
-  const { pathname } = useLocation();
-
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -33,11 +30,6 @@ export function SmoothScroll() {
       lenis.destroy();
     };
   }, []);
-
-  // Reset scroll on every public route change (Lenis-aware).
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-  }, [pathname]);
 
   return null;
 }
