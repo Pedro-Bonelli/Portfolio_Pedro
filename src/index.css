@@ -124,28 +124,28 @@
   }
 }
 
-/* ── Portfolio surface: editorial near-black, grayscale, blue accent ── */
+/* ── Portfolio surface: deep navy-black, layered surfaces, electric blue accent ── */
 .portfolio {
-  --background: 0 0% 4%;
-  --foreground: 0 0% 98%;
-  --card: 0 0% 6%;
-  --card-foreground: 0 0% 98%;
-  --popover: 0 0% 6%;
-  --popover-foreground: 0 0% 98%;
-  --primary: 218 72% 52%;
+  --background: 221 50% 6%;
+  --foreground: 218 57% 94%;
+  --card: 219 54% 9%;
+  --card-foreground: 218 57% 94%;
+  --popover: 219 54% 9%;
+  --popover-foreground: 218 57% 94%;
+  --primary: 218 100% 58%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 0 0% 10%;
-  --secondary-foreground: 0 0% 96%;
-  --muted: 0 0% 10%;
-  --muted-foreground: 0 0% 58%;
-  --accent: 0 0% 12%;
-  --accent-foreground: 0 0% 96%;
-  --border: 0 0% 15%;
-  --input: 0 0% 15%;
-  --ring: 218 72% 52%;
+  --secondary: 218 50% 13%;
+  --secondary-foreground: 218 57% 94%;
+  --muted: 219 54% 9%;
+  --muted-foreground: 219 25% 73%;
+  --accent: 218 50% 13%;
+  --accent-foreground: 217 100% 78%;
+  --border: 218 35% 18%;
+  --input: 218 35% 18%;
+  --ring: 218 100% 58%;
   --radius: 0.25rem;
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
+  background-color: #080D18;
+  color: #E5ECF8;
   font-family: 'Archivo', system-ui, sans-serif;
 }
 
@@ -168,8 +168,8 @@
   }
   .tech-grid {
     background-image:
-      linear-gradient(to right, hsl(0 0% 100% / 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(0 0% 100% / 0.045) 1px, transparent 1px);
+      linear-gradient(to right, hsl(217 100% 78% / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(217 100% 78% / 0.04) 1px, transparent 1px);
     background-size: 88px 88px;
   }
   .tech-grid-fade {
